@@ -1,10 +1,10 @@
-import { FaQuoteLeft } from 'react-icons/fa'
-import { FiChevronDown, FiChevronLeft, FiChevronRight, FiClock, FiDownload, FiFileText, FiFilter, FiMapPin, FiUser } from 'react-icons/fi'
-import { useEffect, useId, useRef, useState } from 'react'
+import { FiClock, FiDownload, FiFileText, FiMapPin, FiUser } from 'react-icons/fi'
+import { useEffect, useRef, useState } from 'react'
+import { flattenOptions, Pagination, Quote, SearchFilters } from '../core'
 
-function ComponentDoc({ eyebrow, title, purpose, whenToUse, anatomy, children, code }) {
+export function ComponentDoc({ id, eyebrow, title, purpose, whenToUse, anatomy, children, code }) {
   return (
-    <article className="rounded-2xl border border-[var(--color-border-default)] bg-white shadow-ana">
+    <article className="scroll-mt-24 rounded-2xl border border-[var(--color-border-default)] bg-white shadow-ana" id={id}>
       <div className="border-b border-[var(--color-border-default)] p-5 sm:p-6">
         <p className="ds-eyebrow">{eyebrow}</p>
         <h2 className="mt-2 text-2xl">{title}</h2>
@@ -249,26 +249,11 @@ function QuoteExample() {
   ]
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      {quotes.map(quote => (
-        <figure className="flex flex-col rounded-card bg-surface-muted p-5 sm:p-6" key={quote.name}>
-          <FaQuoteLeft aria-hidden="true" className="text-[var(--color-text-eyebrow)]" size={28} />
-          <blockquote className="mt-4 flex-1 text-xl text-[var(--color-text-primary)]">
-            <p className="leading-8">{quote.text}</p>
-          </blockquote>
-          <figcaption className="mt-6 flex items-center gap-4">
-            {quote.photo ? (
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white text-[var(--color-text-brand)]"><FiUser aria-hidden="true" size={24} /></div>
-            ) : null}
-            <div>
-              <p className="font-semibold leading-6">{quote.name}</p>
-              <p className="text-sm leading-6 text-[var(--color-text-secondary)]">{quote.role}</p>
-            </div>
-          </figcaption>
-        </figure>
-      ))}
+      {quotes.map(quote => <Quote key={quote.name} {...quote} />)}
     </div>
   )
 }
+
 
 // Counts the digits up from 0 the first time the number scrolls into view.
 // The real value is rendered first and stays there for screen readers, for
@@ -350,113 +335,21 @@ const filterGroups = [
   ] },
 ]
 
-const allFilterOptions = filterGroups.flatMap(group => group.options.flatMap(option => [option, ...(option.children ?? [])]))
-
-function FilterOption({ option, selected, onToggle }) {
-  return (
-    <li>
-      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
-        <input checked={selected.includes(option.id)} className="h-5 w-5 shrink-0 accent-[var(--color-action-primary)]" onChange={() => onToggle(option.id)} type="checkbox" />
-        <span className="flex-1">{option.label}</span>
-        <span className="text-[var(--color-text-secondary)]">{option.count}<span className="sr-only"> results</span></span>
-      </label>
-      {option.children ? (
-        <ul className="ml-8 border-l border-[var(--color-border-default)] pl-3">
-          {option.children.map(child => <FilterOption key={child.id} onToggle={onToggle} option={child} selected={selected} />)}
-        </ul>
-      ) : null}
-    </li>
-  )
-}
+const allFilterOptions = flattenOptions(filterGroups)
 
 function SearchFiltersExample() {
   const [selected, setSelected] = useState(['article', 'workplace'])
-  const [open, setOpen] = useState(false)
-  const panelId = useId()
   const toggle = id => setSelected(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id])
   const shown = selected.length ? Math.min(320, selected.reduce((sum, id) => sum + allFilterOptions.find(option => option.id === id).count, 0)) : 320
-  return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p aria-live="polite" className="font-semibold">Showing {shown} of 320 resources</p>
-        <button aria-controls={panelId} aria-expanded={open} className="ds-button ds-button-secondary gap-2 lg:hidden" onClick={() => setOpen(!open)} type="button">
-          <FiFilter aria-hidden="true" /> Filters{selected.length ? ` (${selected.length})` : ''}
-        </button>
-      </div>
-      {selected.length ? (
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="sr-only">Active filters</h3>
-          {selected.map(id => (
-            <button aria-label={`Remove filter: ${allFilterOptions.find(option => option.id === id).label}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--color-border-default)] px-3 text-sm font-semibold" key={id} onClick={() => toggle(id)} type="button">
-              {allFilterOptions.find(option => option.id === id).label} <span aria-hidden="true">×</span>
-            </button>
-          ))}
-          <button className="min-h-11 px-2 text-sm font-semibold text-[var(--color-text-link)] underline underline-offset-4" onClick={() => setSelected([])} type="button">Clear all</button>
-        </div>
-      ) : null}
-      <div className={`${open ? 'block' : 'hidden'} space-y-2 rounded-card border border-[var(--color-border-default)] bg-white p-4 lg:block`} id={panelId}>
-        {filterGroups.map(group => (
-          <details className="group border-b border-[var(--color-border-default)] py-2 last:border-b-0" key={group.label} open>
-            <summary className="flex min-h-11 cursor-pointer items-center justify-between font-semibold">{group.label}<FiChevronDown aria-hidden="true" className="transition group-open:rotate-180" /></summary>
-            <fieldset>
-              <legend className="sr-only">{group.label}</legend>
-              <ul>
-                {group.options.map(option => <FilterOption key={option.id} onToggle={toggle} option={option} selected={selected} />)}
-              </ul>
-            </fieldset>
-          </details>
-        ))}
-      </div>
-    </div>
-  )
+  return <SearchFilters groups={filterGroups} onClear={() => setSelected([])} onToggle={toggle} selected={selected} status={`Showing ${shown} of 320 resources`} />
 }
 
-// Pages to show: the first, the last, and one either side of the current
-// page. A gap of one page shows that page; longer gaps show a gap marker.
-function pageItems(current, total) {
-  const pages = [...new Set([1, current - 1, current, current + 1, total])].filter(page => page >= 1 && page <= total).sort((a, b) => a - b)
-  return pages.flatMap((page, index) => {
-    const skipped = index ? page - pages[index - 1] - 1 : 0
-    if (skipped === 1) return [page - 1, page]
-    return skipped > 1 ? ['gap-' + page, page] : [page]
-  })
-}
 
 function PaginationExample() {
-  const total = 12
   const [current, setCurrent] = useState(4)
-  const go = page => event => {
-    event.preventDefault()
-    setCurrent(page)
-  }
-  const step = 'inline-flex min-h-11 items-center gap-1 rounded-button px-3 text-sm font-semibold'
-  return (
-    <nav aria-label="Pagination">
-      <ul className="grid grid-cols-[1fr_auto_1fr] items-center gap-1 sm:flex sm:flex-wrap sm:justify-center">
-        <li className="justify-self-end">
-          {current > 1
-            ? <a className={`${step} no-underline hover:bg-[var(--color-background-info)]`} href={`?page=${current - 1}`} onClick={go(current - 1)}><FiChevronLeft aria-hidden="true" />Previous</a>
-            : <span aria-disabled="true" className={`${step} text-[var(--color-action-disabled-text)]`}><FiChevronLeft aria-hidden="true" />Previous</span>}
-        </li>
-        <li className="px-2 text-center text-sm sm:hidden">Page {current} of {total}</li>
-        {pageItems(current, total).map(item => typeof item === 'string'
-          ? <li aria-hidden="true" className="hidden px-1 text-[var(--color-text-secondary)] sm:block" key={item}>…</li>
-          : (
-            <li className="hidden sm:block" key={item}>
-              {item === current
-                ? <span aria-current="page" className="inline-flex h-11 min-w-11 items-center justify-center rounded-button bg-[var(--color-background-dark)] px-3 font-bold text-[var(--color-text-inverse)]"><span className="sr-only">Page </span>{item}</span>
-                : <a className="inline-flex h-11 min-w-11 items-center justify-center rounded-button px-3 font-semibold no-underline hover:bg-[var(--color-background-info)]" href={`?page=${item}`} onClick={go(item)}><span className="sr-only">Page </span>{item}</a>}
-            </li>
-          ))}
-        <li className="justify-self-start">
-          {current < total
-            ? <a className={`${step} no-underline hover:bg-[var(--color-background-info)]`} href={`?page=${current + 1}`} onClick={go(current + 1)}>Next<FiChevronRight aria-hidden="true" /></a>
-            : <span aria-disabled="true" className={`${step} text-[var(--color-action-disabled-text)]`}>Next<FiChevronRight aria-hidden="true" /></span>}
-        </li>
-      </ul>
-    </nav>
-  )
+  return <Pagination current={current} onPageChange={setCurrent} total={12} />
 }
+
 
 const loadMoreResults = ['Safe staffing toolkit', 'Speaking up about workplace violence', 'New nurse residency guide', 'Leading through change', 'Self-care for night shift', 'Mentoring new graduates', 'Delegation essentials', 'Understanding the Code of Ethics', 'Advocating at the state level']
 

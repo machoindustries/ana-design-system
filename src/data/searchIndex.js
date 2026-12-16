@@ -131,6 +131,27 @@ export const searchIndex = [
     ],
   },
   {
+    id: 'examples/newsroom',
+    label: 'Newsroom Landing',
+    description: 'Newsroom landing template, layouts A and B.',
+    group: 'Examples',
+    keywords: ['news', 'newsroom', 'press', 'media', 'media contact', 'press kit', 'landing page'],
+  },
+  {
+    id: 'examples/news-listing',
+    label: 'News Listing',
+    description: 'All news with filters, sort and pagination.',
+    group: 'Examples',
+    keywords: ['news', 'news releases', 'statements', 'listing', 'filters', 'pagination', 'news card'],
+  },
+  {
+    id: 'examples/news-article',
+    label: 'News Article',
+    description: 'A news release: the KU Leuven chair.',
+    group: 'Examples',
+    keywords: ['news', 'article', 'press release', 'news release', 'statement', 'boilerplate', 'share', 'dateline'],
+  },
+  {
     id: 'platforms',
     label: 'Platforms',
     description: 'Optimizely and HubSpot adapter mapping, microsite brand minimums.',

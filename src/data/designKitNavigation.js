@@ -92,6 +92,21 @@ export const designKitNavItems = [
         label: 'Nurses Week 2026',
         description: 'Campaign landing page built with kit components.',
       },
+      {
+        id: 'examples/newsroom',
+        label: 'Newsroom Landing',
+        description: 'Newsroom landing template, layouts A and B.',
+      },
+      {
+        id: 'examples/news-listing',
+        label: 'News Listing',
+        description: 'All news with filters, sort and pagination.',
+      },
+      {
+        id: 'examples/news-article',
+        label: 'News Article',
+        description: 'A news release: the KU Leuven chair.',
+      },
     ],
   },
   {
