@@ -15,8 +15,12 @@
  * AA for its 14px text. Pending brand review; see CHANGELOG.
  *
  * `narrow` sets a 960px column, for articles.
+ *
+ * `asideAlign`: 'end' (default) lines the aside up with the bottom of the
+ * description, for a search box; 'start' lines it up with the top of the
+ * title, for an image.
  */
-export function PageHeader({ breadcrumbs = [], eyebrow, title, description, aside, children, narrow = false, headingLevel = 1 }) {
+export function PageHeader({ breadcrumbs = [], eyebrow, title, description, aside, asideAlign = 'end', children, narrow = false, headingLevel = 1 }) {
   const Heading = `h${headingLevel}`
   return (
     <section className="bg-[var(--component-page-header-background)]">
@@ -35,7 +39,7 @@ export function PageHeader({ breadcrumbs = [], eyebrow, title, description, asid
             </ol>
           </nav>
         ) : null}
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+        <div className={`flex flex-wrap justify-between gap-x-12 gap-y-6 ${asideAlign === 'start' ? 'items-start' : 'items-end'}`}>
           <div className="flex min-w-0 flex-[1_1_35rem] flex-col gap-3">
             {typeof eyebrow === 'string' ? <p className="ds-eyebrow">{eyebrow}</p> : eyebrow}
             <Heading className="text-[length:var(--type-h3-size)] leading-[var(--type-h3-line-height)] font-bold text-[var(--color-text-brand)] md:text-[length:var(--type-h1-size)] md:leading-[var(--type-h1-line-height)]">

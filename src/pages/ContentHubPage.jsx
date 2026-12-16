@@ -13,6 +13,7 @@ export function ContentHubPage() {
   return (
     <>
       <PageHeader
+        asideAlign="start"
         aside={<ImagePlaceholder alt="Nurses talking together in a hospital corridor" className="aspect-[4/3] w-full rounded-card" />}
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Content Hub' }]}
         description={hubIntro.description}

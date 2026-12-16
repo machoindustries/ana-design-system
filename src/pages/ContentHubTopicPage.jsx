@@ -42,6 +42,7 @@ export function ContentHubTopicPage() {
   return (
     <>
       <PageHeader
+        asideAlign="start"
         aside={<ImagePlaceholder alt="Nursing student practicing with a syringe" className="aspect-[4/3] w-full rounded-card" />}
         breadcrumbs={[{ label: 'Content Hub', href: hubPaths.hub }, { label: topic.title }]}
         description={topic.description}
