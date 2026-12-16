@@ -23,6 +23,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - `/examples` is an index of every example (Content Hub, Newsroom, Campaigns). The generic Content Hub example it showed is removed; the Content Hub previews replace it
 - `ProductCard` (with `ProductCardGrid`) and `LoadMore` move from the Content components showcase to `src/components/core`, unchanged on that page. `ProductCard` takes `href`, `applyHref`, `applyLabel` (Renew online for a renewal-only certification) and `headingLevel`. `LoadMore` takes any items and a `renderItem`, and starts over when its items change (a filter or search)
+- Content Hub previews now match NursingWorld (dev2): Hub Bar (hub name, Search, Topics), Hub Hero (navy text panel and image in a rounded card), green section headings, three results across beside the filters with related topics under them, Load More aligned to the results, and the Healthy Nurse, Healthy Nation promo as an Image / Text Split
+- Added `HubBar`, `HubHero`, `ImageTextSplit` and `hubHeadingClass` to core, documented on Content components
+- Added `--component-hub-heading` (Nurses Green) for Content Hub section headings: large text only (3.68:1 on white). OPEN: Brand to confirm how H1s and headings should render
+- Example pages (`/examples/…`) render full width without the docs sidebar, with an "All examples" bar, so their sizing matches production; the `/examples` index keeps the docs layout
+- `ResourceGrid` fills the row (auto-fit), so three cards span a wide page; card meta reads "date · N min read"
+- `LoadMore` takes `align` (`center` default, `start`)
 - `PageHeader` takes `asideAlign`: `end` (default) lines the aside up with the bottom of the description, for a search box; `start` lines it up with the top of the title, for an image, as on the Content Hub and topic pages
 - `ArticleBody` styles section headings (H2 at the H3 size, H3 at 20px, with scroll margin for table-of-contents links) and lists (markers, indent) that are its direct children
 - `Quote`, `Pagination` and `SearchFilters` move from the Content components showcase to `src/components/core`, unchanged in behavior, so templates can use them. Search Filters is also exported in parts (`FilterPanel`, `FiltersButton`, `ActiveFilters`) for a listing with a left rail, and a group can hide options behind a button (`initialVisible`, `moreLabel`, as in Show earlier years). `Pagination` takes `hrefFor` and `onPageChange`

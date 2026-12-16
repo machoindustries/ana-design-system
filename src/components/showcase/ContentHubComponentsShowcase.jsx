@@ -1,5 +1,5 @@
-import { ArticleMeta, CtaBand, ResourceCard, TableOfContents, TopicSection } from '../core'
-import { clinicalsArticle, hnhnPromo, newsletterPromo, resources, topics } from '../../data/contentHubData'
+import { ArticleMeta, CtaBand, HubBar, HubHero, ImageTextSplit, ResourceCard, TableOfContents, TopicSection } from '../core'
+import { clinicalsArticle, hnhnPromo, hubPaths, newsletterPromo, resources, topicPage, topics } from '../../data/contentHubData'
 import { ComponentDoc } from './EnterpriseComponentsShowcase'
 
 export function ResourceCardShowcase() {
@@ -58,6 +58,48 @@ export function ContentHubComponentsShowcase() {
         code={'<ArticleMeta items={[{ label, value }]} />'}
       >
         <ArticleMeta items={[{ label: 'Length', value: '3 min read' }, { label: 'Published', value: 'November 15, 2023' }]} />
+      </ComponentDoc>
+
+      <ComponentDoc
+        id="hub-bar"
+        eyebrow="Navigation"
+        title="Hub Bar"
+        purpose="The Content Hub's own bar under the site header: the hub's name, linking home to the hub, and Search and Topics buttons that open panels below the bar."
+        whenToUse="At the top of every Content Hub page (hub, topic and resource), so readers can search or change topic from anywhere in the hub. One per page. Not a replacement for the site header."
+        anatomy={['Hub name (link to the hub)', 'Search button (aria-expanded) opening a search form', 'Topics button (aria-expanded) opening the topic links', 'Opening one panel closes the other']}
+        code={'<HubBar href searchAction topics={[{ title, href }]} />'}
+      >
+        <div className="overflow-hidden rounded-card border border-[var(--color-border-default)]">
+          <HubBar href={hubPaths.hub} searchAction={hubPaths.hub} topics={topics} />
+        </div>
+      </ComponentDoc>
+
+      <ComponentDoc
+        id="hub-hero"
+        eyebrow="Page opener"
+        title="Hub Hero"
+        purpose="The opener for the hub and its topic pages, as on NursingWorld: a contained, rounded card with the H1 and description in white on navy at the top left and the image filling the right half."
+        whenToUse="The first thing on the Content Hub and on each topic page. Resource pages use Page Header instead. Keep the description to one or two sentences. On phones the image goes below the text at 16:9."
+        anatomy={['H1 (white on navy, 11.46:1)', 'Description', 'Image (square on wide screens, 16:9 on phones)']}
+        code={'<HubHero title description image={{ src, alt }} />'}
+      >
+        <div className="[&>div]:p-0">
+          <HubHero description={topicPage.description} image={{ alt: 'Nursing student practicing with a syringe' }} title={topicPage.title} />
+        </div>
+      </ComponentDoc>
+
+      <ComponentDoc
+        id="image-text-split"
+        eyebrow="Promotion"
+        title="Image / Text Split"
+        purpose="An image beside a heading, a line or two of copy and one action, on the page background. Promoted from the Image / text split on the Media page."
+        whenToUse="Partner promos on Content Hub pages, such as Healthy Nurse, Healthy Nation. The heading uses the hub heading colour, so it must stay large (24px bold or more). The button names where it goes."
+        anatomy={['Image (4:3, left on wide screens)', 'Heading (Nurses Green, large text only)', 'Copy', 'One action']}
+        code={'<ImageTextSplit title image={{ src, alt }} action={{ label, href }}>Copy</ImageTextSplit>'}
+      >
+        <div className="[&>section]:px-0 [&>section]:py-0">
+          <ImageTextSplit action={{ label: hnhnPromo.action, href: '#image-text-split' }} headingLevel={3} image={{ alt: 'Two nurses in workout clothes flexing and smiling' }} title={hnhnPromo.title}>{hnhnPromo.body}</ImageTextSplit>
+        </div>
       </ComponentDoc>
 
       <ComponentDoc

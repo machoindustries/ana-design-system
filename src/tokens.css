@@ -171,6 +171,12 @@
      Foundation red side by side is the Nurses Red + Nurses Blue pairing
      the playbook marks NO (see the note below); a date-ordered grid can
      put them next to each other. Pending brand review. */
+  /* Content Hub section headings (Most Popular, Search [topic], partner
+     promos), as on dev2.nursingworld.org/content-hub. Nurses Green on white
+     is 3.68:1: large text only (24px bold or larger), never body or small
+     headings. OPEN: Brand to confirm how H1s and headings should render. */
+  --component-hub-heading: var(--ana-green-500);
+
   --component-news-org-ana: var(--ana-navy-500);
   --component-news-org-ancc: var(--ana-blue-500);
   --component-news-org-foundation: var(--color-donation);

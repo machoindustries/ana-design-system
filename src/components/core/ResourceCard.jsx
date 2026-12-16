@@ -1,6 +1,6 @@
-import { FiClock } from 'react-icons/fi'
 import { formatNewsDate } from '../../data/newsData.js'
 import { ImagePlaceholder } from './NewsCard'
+import { hubHeadingClass } from './HubHero'
 
 /**
  * ResourceCard
@@ -32,9 +32,10 @@ export function ResourceCard({ type = 'Article', title, date, minutes, image, su
           </a>
         </Heading>
         {summary ? <p className="text-[var(--color-text-secondary)]">{summary}</p> : null}
-        <p className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-sm text-[var(--color-text-secondary)]">
+        <p className="mt-auto pt-1 text-sm text-[var(--color-text-secondary)]">
           {date ? <time dateTime={date}>{formatNewsDate(date)}</time> : null}
-          {minutes ? <span className="inline-flex items-center gap-1"><FiClock aria-hidden="true" />{minutes} min read</span> : null}
+          {date && minutes ? ' · ' : null}
+          {minutes ? `${minutes} min read` : null}
         </p>
       </div>
     </article>
@@ -55,7 +56,7 @@ export function TopicSection({ id, title, description, href, items, headingLevel
     <section aria-labelledby={headingId} className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-[45rem]">
-          <Heading className="text-[length:var(--type-h3-size)] leading-[var(--type-h3-line-height)] text-[var(--color-text-brand)]" id={headingId}>{title}</Heading>
+          <Heading className={hubHeadingClass} id={headingId}>{title}</Heading>
           <p className="mt-2 text-lg text-[var(--color-text-secondary)]">{description}</p>
         </div>
         <a className="ds-button ds-button-secondary" href={href}>View all<span className="sr-only"> {title} resources</span></a>
@@ -65,10 +66,11 @@ export function TopicSection({ id, title, description, href, items, headingLevel
   )
 }
 
-// Three columns on wide screens, each at least 17rem, so narrow containers drop to two, then one.
+// The cards share the row (auto-fit), so three cards fill it on a wide page instead of leaving an
+// empty fourth column. Each is at least 17rem, so narrow containers drop to two, then one.
 export function ResourceGrid({ items, headingLevel = 3 }) {
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-6">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-6">
       {items.map(item => <ResourceCard headingLevel={headingLevel} key={item.id} {...item} />)}
     </div>
   )

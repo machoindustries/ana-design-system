@@ -9,6 +9,9 @@ import { useEffect, useRef, useState } from 'react'
  * item, and "Showing X of Y" is announced. Use for browsing feeds such as
  * resource hubs; use Pagination for search results.
  *
+ * align: 'center' (default) or 'start', to line the count and button up with
+ * a results column.
+ *
  * renderItem(item, focusRef) renders one item; attach focusRef to its main
  * link so focus can move to the first new item.
  *
@@ -17,7 +20,7 @@ import { useEffect, useRef, useState } from 'react'
  *     listClassName="grid gap-6 sm:grid-cols-2"
  *     renderItem={(item, ref) => <ResourceCard {...item} linkRef={ref} />} />
  */
-export function LoadMore({ items, pageSize = 12, noun = 'results', label = `Load more ${noun}`, listClassName = 'space-y-2', hrefFor = page => `?p=${page}`, renderItem }) {
+export function LoadMore({ align = 'center', items, pageSize = 12, noun = 'results', label = `Load more ${noun}`, listClassName = 'space-y-2', hrefFor = page => `?p=${page}`, renderItem }) {
   const [shown, setShown] = useState(Math.min(pageSize, items.length))
   // The index of the first item added by the last Load more, which takes focus.
   const [focusIndex, setFocusIndex] = useState(null)
@@ -48,7 +51,7 @@ export function LoadMore({ items, pageSize = 12, noun = 'results', label = `Load
           <li key={item.id ?? index}>{renderItem(item, index === focusIndex ? firstNew : null)}</li>
         ))}
       </ul>
-      <div className="flex flex-col items-center gap-3">
+      <div className={`flex flex-col gap-3 ${align === 'start' ? 'items-start' : 'items-center'}`}>
         <p aria-live="polite" className="text-sm text-[var(--color-text-secondary)]">Showing {shown} of {items.length} {noun}</p>
         {shown < items.length
           ? <a className="ds-button ds-button-secondary" href={hrefFor(Math.floor(shown / pageSize) + 1)} onClick={loadMore}>{label}</a>

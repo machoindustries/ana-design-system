@@ -10,8 +10,8 @@
  * dev2's body starts at H3 under the H1; here its H3s are H2s and its H4s
  * H3s, so the outline has no skipped levels. The trail ends at the topic.
  */
-import { ArticleBody, ArticleFigure, ArticleMeta, PageHeader, ResourceGrid, TableOfContents } from '../components/core'
-import { clinicalsArticle as article, hubPaths } from '../data/contentHubData'
+import { ArticleBody, ArticleFigure, ArticleMeta, HubBar, PageHeader, ResourceGrid, TableOfContents, hubHeadingClass } from '../components/core'
+import { clinicalsArticle as article, hubPaths, topics } from '../data/contentHubData'
 import { formatNewsDate } from '../data/newsData'
 
 const ids = Object.fromEntries(article.toc.map(item => [item.id, item.label]))
@@ -20,6 +20,7 @@ const H2 = ({ id }) => <h2 id={id}>{ids[id]}</h2>
 export function ContentHubArticlePage() {
   return (
     <>
+      <HubBar href={hubPaths.hub} searchAction={hubPaths.hub} topics={topics} />
       <PageHeader
         breadcrumbs={[
           { label: 'Content Hub', href: hubPaths.hub },
@@ -104,7 +105,7 @@ export function ContentHubArticlePage() {
 
       <section aria-labelledby="related-resources" className="border-t border-[var(--color-border-default)] bg-surface-soft">
         <div className="ds-container flex flex-col gap-6 pb-16 pt-12">
-          <h2 className="text-[length:var(--type-h3-size)] leading-[var(--type-h3-line-height)] text-[var(--color-text-brand)]" id="related-resources">Related resources</h2>
+          <h2 className={hubHeadingClass} id="related-resources">Related Resources</h2>
           <ResourceGrid items={article.related} />
         </div>
       </section>
