@@ -163,6 +163,18 @@
   --component-card-radius: var(--radius-md);
   --component-quick-links-background: var(--ana-navy-500);
 
+  /* News Card: the issuing organization's color, for the org band (white
+     caps on it), the compact card's top rule and the org label in its
+     metadata. White on each: ANA 11.46:1, ANCC 4.54:1, Foundation 5.10:1;
+     the same colors as text on white. ANCC blue as text fails on the Page
+     Header's muted background (3.94:1). KNOWN ISSUE: ANCC blue and
+     Foundation red side by side is the Nurses Red + Nurses Blue pairing
+     the playbook marks NO (see the note below); a date-ordered grid can
+     put them next to each other. Pending brand review. */
+  --component-news-org-ana: var(--ana-navy-500);
+  --component-news-org-ancc: var(--ana-blue-500);
+  --component-news-org-foundation: var(--color-donation);
+
   /* PromoBanner eyebrows, one per variant. KNOWN ISSUE: brand (2.89:1 on
      green) and accent (2.72:1 on red) fail AA; highlight passes (6.58:1 on
      navy). Kept as-is pending brand review — see CHANGELOG v0.5.0. */
