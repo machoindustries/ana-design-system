@@ -64,7 +64,7 @@ export function ContentHubTopicPage() {
             </form>
           </div>
 
-          <div className="grid items-start gap-10 lg:grid-cols-[16rem_minmax(0,1fr)]">
+          <div className="grid items-start gap-10 lg:grid-cols-[16rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
             {/* Source order is filters, results, related topics, so phones show the links after the
                 results; on wide screens the grid puts the links under the filters, as on NursingWorld. */}
             <aside aria-label="Filters" className="lg:col-start-1 lg:row-start-1">
