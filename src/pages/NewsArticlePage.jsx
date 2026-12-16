@@ -10,7 +10,7 @@
  * A statement uses the same template with type = Statement and, usually, no
  * lead image.
  */
-import { ArticleBody, ArticleDateline, ArticleFigure, Boilerplate, Button, MediaContact, NewsCard, NewsOrgLabel, PageHeader, Quote, ShareRow } from '../components/core'
+import { ArticleBody, ArticleDateline, ArticleFigure, Boilerplate, Button, MediaContact, NewsCard, PageHeader, Quote, ShareRow } from '../components/core'
 import { ContainerZone } from '../components/showcase/NewsExampleParts'
 import { formatNewsDate, kuLeuvenArticle as article, mediaContact, newsItems, newsroomPaths, orgs } from '../data/newsData'
 
@@ -26,12 +26,10 @@ export function NewsArticlePage() {
           { label: 'News releases', href: newsroomPaths.listing },
         ]}
         description={article.standfirst}
-        eyebrow={(
-          <p className="flex flex-wrap gap-x-3 text-sm leading-5">
-            <NewsOrgLabel org={article.org} />
-            <span className="font-semibold uppercase tracking-wider">{article.type}</span>
-          </p>
-        )}
+        // The type only. The organization is in the date row below; an org
+        // label here read as part of the breadcrumb, and ANCC blue is 3.94:1
+        // on the header background. Primary text, not .ds-eyebrow, for the same reason.
+        eyebrow={<p className="text-sm leading-5 font-semibold uppercase tracking-wider">{article.type}</p>}
         narrow
         title={article.title}
       >
