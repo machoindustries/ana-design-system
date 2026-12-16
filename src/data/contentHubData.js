@@ -157,4 +157,18 @@ export const clinicalsArticle = {
     { id: 'students-clinicals', label: 'What Do Nursing Students Do in Clinicals?' },
   ],
   related: [resources.nursingSchool, resources.theory, resources.howLong],
+  // dev2 resource pages end the body with product cards and a promo. These two
+  // are dev2's, from Nurturing Leadership: 4 Key Strategies for Reflective
+  // Practice in Nursing; the promo copy is cleaned up (dev2 repeats a line).
+  products: [
+    { id: 'ne-bc', band: 'ds-gradient-yellow-orange', tag: 'Specialty Certifications', title: 'Nurse Executive Certification (NE-BC®)', price: '$395', member: '$295', apply: true },
+    { id: 'nea-bc', band: 'ds-gradient-yellow-orange', tag: 'Specialty Certifications', title: 'Nurse Executive, Advanced Certification (NEA-BC®)', price: '$395', member: '$295', apply: true },
+  ],
+  learnMore: {
+    title: 'Want to learn more?',
+    body: 'Discover how ANA Consultation Services can help you maintain and improve nursing excellence by signing up for a FREE organizational assessment.',
+    action: 'Sign up for an assessment',
+    href: '#consultation-services',
+    image: { alt: 'Colleagues reviewing documents at a laptop' },
+  },
 }

@@ -40,10 +40,10 @@ export function ContentHubComponentsShowcase() {
         id="table-of-contents"
         eyebrow="Navigation"
         title="Table of Contents"
-        purpose="In this post: links to each section of a long article, above the body."
-        whenToUse="Articles with four or more H2 sections. Each link goes to an H2's id. It lists H2s only; keep the labels the same as the headings."
+        purpose="In this post: links to each section of a long article. Box: a tinted box above the body. Rail: a column beside the body that sticks while you read and marks the section in view, as on NursingWorld resource pages."
+        whenToUse="Articles with four or more H2 sections. Each link goes to an H2's id. It lists H2s only; keep the labels the same as the headings. Use the rail on Content Hub resource pages; on phones it sits above the body."
         anatomy={['Navigation landmark, labelled by its heading', 'Heading: In this post', 'Numbered list of section links, at least 44px tall', 'Section headings with matching ids']}
-        code={'<TableOfContents items={[{ id, label }]} />'}
+        code={'<TableOfContents items={[{ id, label }]} variant="box | rail" />'}
       >
         <div className="max-w-[45rem]"><TableOfContents items={clinicalsArticle.toc.slice(0, 4)} title="In this post (example)" /></div>
       </ComponentDoc>

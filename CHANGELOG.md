@@ -29,6 +29,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Example pages (`/examples/…`) render full width without the docs sidebar, with an "All examples" bar, so their sizing matches production; the `/examples` index keeps the docs layout
 - `ResourceGrid` fills the row (auto-fit), so three cards span a wide page; card meta reads "date · N min read"
 - `LoadMore` takes `align` (`center` default, `start`)
+- The Content Hub resource page now follows NursingWorld's resource layout: white header with the breadcrumb, type, green H1, Length and Published, and sharing; a 21:9 hero image across the container; a sticky In this post rail beside the body; green section headings; then You May Also Like (two Product Cards), a Want to learn more? split and the Related Resources band
+- `TableOfContents` takes `variant="rail"`: sticky, with the section in view marked (aria-current="location")
+- `ArticleBody` takes `tone="hub"` for green H2 and H3 headings (large text only); `ImageTextSplit` takes `inset` for use inside an article column
 - `PageHeader` takes `asideAlign`: `end` (default) lines the aside up with the bottom of the description, for a search box; `start` lines it up with the top of the title, for an image, as on the Content Hub and topic pages
 - `ArticleBody` styles section headings (H2 at the H3 size, H3 at 20px, with scroll margin for table-of-contents links) and lists (markers, indent) that are its direct children
 - `Quote`, `Pagination` and `SearchFilters` move from the Content components showcase to `src/components/core`, unchanged in behavior, so templates can use them. Search Filters is also exported in parts (`FilterPanel`, `FiltersButton`, `ActiveFilters`) for a listing with a left rail, and a group can hide options behind a button (`initialVisible`, `moreLabel`, as in Show earlier years). `Pagination` takes `hrefFor` and `onPageChange`

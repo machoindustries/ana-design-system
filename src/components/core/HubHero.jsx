@@ -81,12 +81,14 @@ export function HubHero({ title, description, image, children }) {
  * An image beside a heading, a line or two of copy and one action, on the
  * page background: the Healthy Nurse, Healthy Nation promo on Content Hub
  * pages. Image first (left on wide screens); stacked on phones. Promoted from
- * the Image / text split on the Media page.
+ * the Image / text split on the Media page. `inset` drops the page container
+ * and padding, for a promo inside an article column.
  */
-export function ImageTextSplit({ title, children, image, action, headingLevel = 2 }) {
+export function ImageTextSplit({ title, children, image, action, headingLevel = 2, inset = false }) {
   const Heading = `h${headingLevel}`
+  // inset: inside an article column, without the page container and padding.
   return (
-    <section aria-label={title} className="ds-container grid items-center gap-8 py-14 lg:grid-cols-2 lg:gap-12">
+    <section aria-label={title} className={`grid items-center gap-8 lg:grid-cols-2 ${inset ? 'lg:gap-8' : 'ds-container py-14 lg:gap-12'}`}>
       {image?.src
         ? <img alt={image.alt ?? ''} className="aspect-[4/3] w-full rounded-card object-cover" src={image.src} />
         : <ImagePlaceholder alt={image?.alt ?? 'Promo image'} className="aspect-[4/3] w-full rounded-card" />}

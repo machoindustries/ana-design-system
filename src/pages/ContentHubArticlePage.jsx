@@ -1,45 +1,67 @@
 /**
  * ContentHubArticlePage.jsx
  * Example: Content Hub resource detail, What to Expect During Nursing
- * Clinicals. Based on dev2.nursingworld.org/content-hub/resources/
- * becoming-a-nurse/what-to-expect-during-clinicals/.
+ * Clinicals. Laid out like NursingWorld's resource pages on dev2
+ * (e.g. Nurturing Leadership: 4 Key Strategies for Reflective Practice), at
+ * production sizes (full width, no docs sidebar).
  *
- * Page Header (breadcrumb to the topic, type, H1, Length and Published) →
- * hero image → In this post → long-form body → Related resources.
+ * Hub Bar → white header (breadcrumb, type, green H1, a rule, then Length and
+ * Published with sharing on the right) → hero image across the container →
+ * In this post rail beside the body (green section headings) → credit →
+ * You May Also Like (two Product Cards) → Want to learn more? split →
+ * Related Resources band.
  *
  * dev2's body starts at H3 under the H1; here its H3s are H2s and its H4s
- * H3s, so the outline has no skipped levels. The trail ends at the topic.
+ * H3s, so the outline has no skipped levels. The hero is 21:9 rather than
+ * dev2's taller crop.
  */
-import { ArticleBody, ArticleFigure, ArticleMeta, HubBar, PageHeader, ResourceGrid, TableOfContents, hubHeadingClass } from '../components/core'
+import { ArticleBody, ArticleFigure, ArticleMeta, HubBar, ImagePlaceholder, ImageTextSplit, ProductCardGrid, ResourceGrid, ShareRow, TableOfContents, hubHeadingClass } from '../components/core'
 import { clinicalsArticle as article, hubPaths, topics } from '../data/contentHubData'
 import { formatNewsDate } from '../data/newsData'
 
 const ids = Object.fromEntries(article.toc.map(item => [item.id, item.label]))
 const H2 = ({ id }) => <h2 id={id}>{ids[id]}</h2>
+const crumbs = [
+  { label: 'Content Hub', href: hubPaths.hub },
+  { label: article.topic.title, href: hubPaths.topic },
+  { label: article.title },
+]
 
 export function ContentHubArticlePage() {
   return (
     <>
       <HubBar href={hubPaths.hub} searchAction={hubPaths.hub} topics={topics} />
-      <PageHeader
-        breadcrumbs={[
-          { label: 'Content Hub', href: hubPaths.hub },
-          { label: article.topic.title, href: hubPaths.topic },
-        ]}
-        eyebrow={<p className="text-sm leading-5 font-semibold uppercase tracking-wider">{article.type}</p>}
-        narrow
-        title={article.title}
-      >
-        <div className="mt-2 border-t border-[var(--color-border-default)] pt-4">
-          <ArticleMeta items={[{ label: 'Length', value: `${article.minutes} min read` }, { label: 'Published', value: formatNewsDate(article.date) }]} />
+
+      <div className="ds-container flex flex-col gap-4 pt-7">
+        <nav aria-label="Breadcrumb" className="text-sm">
+          <ol className="flex flex-wrap gap-2">
+            {crumbs.map((crumb, index) => (
+              <li className="flex gap-2" key={crumb.label}>
+                {index ? <span aria-hidden="true" className="text-[var(--color-text-secondary)]">/</span> : null}
+                {crumb.href
+                  ? <a className="underline" href={crumb.href}>{crumb.label}</a>
+                  : <span aria-current="page" className="text-[var(--color-text-secondary)]">{crumb.label}</span>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <div className="flex flex-col gap-2">
+          <p className="ds-eyebrow">{article.type}</p>
+          <h1 className={hubHeadingClass}>{article.title}</h1>
         </div>
-      </PageHeader>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border-default)] pt-4">
+          <ArticleMeta items={[{ label: 'Length', value: `${article.minutes} min read` }, { label: 'Published', value: formatNewsDate(article.date) }]} />
+          <ShareRow title={article.title} />
+        </div>
+        {article.heroImage.src
+          ? <img alt={article.heroImage.alt} className="mt-4 aspect-video w-full rounded-card object-cover md:aspect-[21/9]" src={article.heroImage.src} />
+          : <ImagePlaceholder alt={article.heroImage.alt} className="mt-4 aspect-video w-full rounded-card md:aspect-[21/9]" />}
+      </div>
 
-      <div className="flex flex-col items-center gap-8 px-4 pb-16 pt-10 sm:px-8">
-        <ArticleFigure image={article.heroImage} wide />
-        <div className="w-full max-w-[45rem]"><TableOfContents items={article.toc} /></div>
-
-        <ArticleBody>
+      <div className="ds-container grid items-start gap-10 pb-16 pt-12 lg:grid-cols-[14rem_minmax(0,45rem)] lg:gap-16">
+        <TableOfContents items={article.toc} variant="rail" />
+        <div className="flex min-w-0 flex-col gap-14">
+          <ArticleBody tone="hub">
           <p>Although nursing clinicals are essential to your nursing curriculum, you might be hesitant to provide hands-on patient care, especially if you&apos;re unsure what to expect in clinical nursing rotations. Learn what&apos;s involved in the clinical process, how to prepare, and how you&apos;re measured.</p>
 
           <H2 id="clinicals" />
@@ -100,7 +122,17 @@ export function ContentHubArticlePage() {
           </ul>
           <p>By the end of a clinical nursing rotation, you should be able to achieve more autonomy and the confidence to care for multiple patients independently. If you put in your best effort, are engaged, and act as a patient advocate, you can make the most of your clinical nursing rotations.</p>
           <p className="text-sm leading-5 text-[var(--color-text-secondary)]">Images sourced from Getty Images</p>
-        </ArticleBody>
+          </ArticleBody>
+
+          <section aria-labelledby="also-like-heading" className="flex flex-col gap-6">
+            <h2 className={hubHeadingClass} id="also-like-heading">You May Also Like</h2>
+            <ProductCardGrid products={article.products} />
+          </section>
+
+          <ImageTextSplit action={{ label: article.learnMore.action, href: article.learnMore.href }} image={article.learnMore.image} inset title={article.learnMore.title}>
+            {article.learnMore.body}
+          </ImageTextSplit>
+        </div>
       </div>
 
       <section aria-labelledby="related-resources" className="border-t border-[var(--color-border-default)] bg-surface-soft">
