@@ -116,9 +116,30 @@ export const searchIndex = [
   {
     id: 'examples',
     label: 'All Examples',
-    description: 'Reference implementations assembling components into real ANA experiences.',
+    description: 'Index of every example: Content Hub, Newsroom, Nurses Week.',
     group: 'Examples',
     keywords: ['example', 'reference', 'demo', 'implementation', 'real world'],
+  },
+  {
+    id: 'examples/content-hub',
+    label: 'Content Hub',
+    description: 'Resource hub: topic sections and recommended resources.',
+    group: 'Examples',
+    keywords: ['content hub', 'resource hub', 'resources', 'articles', 'topics', 'newsletter', 'healthy nurse healthy nation'],
+  },
+  {
+    id: 'examples/content-hub/becoming-a-nurse',
+    label: 'Content Hub Topic',
+    description: 'Becoming a Nurse: filters, Load More, related products.',
+    group: 'Examples',
+    keywords: ['topic page', 'becoming a nurse', 'filters', 'load more', 'resource card', 'product card'],
+  },
+  {
+    id: 'examples/content-hub/what-to-expect-during-clinicals',
+    label: 'Content Hub Resource',
+    description: 'A resource article with a table of contents.',
+    group: 'Examples',
+    keywords: ['resource detail', 'article', 'clinicals', 'table of contents', 'in this post', 'long-form'],
   },
   {
     id: 'examples/nurses-week-2026',

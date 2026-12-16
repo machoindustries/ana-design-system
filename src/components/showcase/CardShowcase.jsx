@@ -2,7 +2,7 @@ import { FiAward, FiBookOpen, FiUsers } from 'react-icons/fi'
 import { Card } from '../core'
 
 const cards = [
-  ['Resource Card', 'Support advocacy, policy, and education content with clear titles, excerpts, and CTAs.', '#'],
+  ['Resource Card', 'Content Hub articles, guides, videos and podcasts: type, title, date and read time.', '#resource-card'],
   ['News Card', 'Organization, type, date, title and summary for newsroom feeds, the listing and related news.', '#news-card'],
   ['Product Card', 'Support Optimizely Commerce 14 product discovery and purchase journeys.', '#'],
 ]

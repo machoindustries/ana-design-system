@@ -14,6 +14,7 @@ export function TemplatesPage() {
         <div className="mt-8">
           <h2 className="type-h4">Built examples</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5">
+            <li><a href="/examples/content-hub">Content Hub</a>, <a href="/examples/content-hub/becoming-a-nurse">Content Hub Topic</a> and <a href="/examples/content-hub/what-to-expect-during-clinicals">Content Hub Resource</a></li>
             <li><a href="/examples/newsroom">Newsroom Landing</a>, layouts A and B</li>
             <li><a href="/examples/news-listing">News Listing</a></li>
             <li><a href="/examples/news-article">News Article</a></li>

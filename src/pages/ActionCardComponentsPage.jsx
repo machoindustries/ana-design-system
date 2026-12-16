@@ -4,6 +4,7 @@ import { HeroChecklistShowcase } from "../components/showcase/HeroChecklistShowc
 import { StatementHeroShowcase } from "../components/showcase/StatementHeroShowcase"
 import { ButtonShowcase } from "../components/showcase/ButtonShowcase"
 import { CardShowcase } from "../components/showcase/CardShowcase"
+import { ResourceCardShowcase } from "../components/showcase/ContentHubComponentsShowcase"
 import { NewsCardShowcase } from "../components/showcase/NewsComponentsShowcase"
 import { AccordionShowcase } from "../components/showcase/AccordionShowcase"
 import { AlertModalShowcase } from "../components/showcase/AlertModalShowcase"
@@ -16,6 +17,7 @@ const sections = [
   ['Buttons', ButtonShowcase],
   ['Cards', CardShowcase],
   [null, NewsCardShowcase],
+  [null, ResourceCardShowcase],
   ['Alert and Modal', AlertModalShowcase],
   ['Accordion', AccordionShowcase],
   ['Search and discovery', SearchShowcase],

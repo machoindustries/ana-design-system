@@ -4,7 +4,8 @@ import { ImagePlaceholder } from './NewsCard'
  * Long-form article body, for News Article and other long reads.
  *
  * Body text 18px on a 30px line, at most 720px wide (about 70 characters a
- * line), with 20px between paragraphs. The release opens with a dateline in
+ * line), with 20px between paragraphs. Section headings are H2 (at the H3
+ * size) and H3 (20px); lists keep their markers. The release opens with a dateline in
  * bold at the start of the first paragraph, written as it should appear
  * ("LEUVEN, Belgium —"). Rich text from the CMS goes inside; pasted font
  * families and sizes are stripped on save, so everything inherits these rules.
@@ -16,9 +17,26 @@ import { ImagePlaceholder } from './NewsCard'
  *     <ArticleFigure image={...} caption="..." credit="KU Leuven" />
  *   </ArticleBody>
  */
-export function ArticleBody({ children }) {
+// tone 'hub' sets section headings in the Content Hub heading colour (Nurses
+// Green), as on NursingWorld resource pages. Both levels stay large text
+// (H2 30px+, H3 20px bold), which green needs (3.68:1).
+const headingTones = {
+  brand: '[&>h2]:text-[var(--color-text-brand)]',
+  hub: '[&>h2]:text-[var(--component-hub-heading)] [&>h3]:text-[var(--component-hub-heading)]',
+}
+
+export function ArticleBody({ children, tone = 'brand' }) {
   return (
-    <div className="flex w-full max-w-[45rem] flex-col gap-5 text-lg leading-[1.875rem] [&_p]:leading-[1.875rem]">
+    <div className={[
+      'flex w-full max-w-[45rem] flex-col gap-5 text-lg leading-[1.875rem] [&_p]:leading-[1.875rem]',
+      // Section headings inside the body: H2 at the H3 size, H3 at 20px, a little extra space above,
+      // and scroll-mt so a table-of-contents link doesn't land under the sticky header.
+      '[&>h2]:mt-6 [&>h2]:scroll-mt-24 [&>h2]:text-[length:var(--type-h3-size)] [&>h2]:leading-[var(--type-h3-line-height)]',
+      headingTones[tone],
+      '[&>h3]:mt-2 [&>h3]:scroll-mt-24 [&>h3]:text-xl [&>h3]:leading-[1.625rem] [&>h3]:font-bold',
+      // Lists: markers back on (the reset removes them), indented, 8px between items.
+      '[&>ol]:list-decimal [&>ul]:list-disc [&>ol]:pl-6 [&>ul]:pl-6 [&_li]:mt-2 [&_li]:pl-1',
+    ].join(' ')}>
       {children}
     </div>
   )
