@@ -88,6 +88,21 @@ export const designKitNavItems = [
       },
         // Add new examples here — each needs a matching route in DesignSystemHome.jsx
       {
+        id: 'examples/content-hub',
+        label: 'Content Hub',
+        description: 'Resource hub: topic sections and recommended resources.',
+      },
+      {
+        id: 'examples/content-hub/becoming-a-nurse',
+        label: 'Content Hub Topic',
+        description: 'Becoming a Nurse: filters, Load More, related products.',
+      },
+      {
+        id: 'examples/content-hub/what-to-expect-during-clinicals',
+        label: 'Content Hub Resource',
+        description: 'A resource article with a table of contents.',
+      },
+      {
         id: 'examples/nurses-week-2026',
         label: 'Nurses Week 2026',
         description: 'Campaign landing page built with kit components.',

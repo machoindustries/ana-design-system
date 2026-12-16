@@ -1,0 +1,79 @@
+import { ArticleMeta, CtaBand, ResourceCard, TableOfContents, TopicSection } from '../core'
+import { clinicalsArticle, hnhnPromo, newsletterPromo, resources, topics } from '../../data/contentHubData'
+import { ComponentDoc } from './EnterpriseComponentsShowcase'
+
+export function ResourceCardShowcase() {
+  return (
+    <ComponentDoc
+      id="resource-card"
+      eyebrow="Cards"
+      title="Resource Card"
+      purpose="One Content Hub resource (an article, guide, video or podcast) in a topic section, a results grid or Related resources."
+      whenToUse="Content Hub pages and any resource listing. Three across on wide screens, each at least 17rem. Read time is always written N min read. The thumbnail is the resource's photo; never a logo. Add a short summary only where cards have room to breathe, such as a featured row."
+      anatomy={['Thumbnail, 16:9', 'Type tag (Article, Guide, Video, Podcast)', 'Title link, which covers the card', 'Optional summary', 'Date written out, and N min read']}
+      code={'<ResourceCard type="Article" title date minutes image href />'}
+    >
+      <div className="grid gap-5 sm:grid-cols-2">
+        <ResourceCard {...resources.clinicals} href="#resource-card" />
+        <ResourceCard {...resources.nclex} href="#resource-card" summary="Study strategies and test-day tips for the NCLEX-RN." />
+      </div>
+    </ComponentDoc>
+  )
+}
+
+export function ContentHubComponentsShowcase() {
+  return (
+    <div className="space-y-8">
+      <ComponentDoc
+        id="topic-section"
+        eyebrow="Content"
+        title="Topic Section"
+        purpose="One topic on the Content Hub: its name, a one-line description, View all, and its three latest or chosen resources."
+        whenToUse="The Content Hub page, once per topic, in the topics' order in the hub's navigation. View all goes to the topic page and names the topic for screen readers, since the link repeats down the page."
+        anatomy={['Heading: the topic name', 'Description, one line', 'View all (secondary button; screen readers hear View all [topic] resources)', 'Three Resource Cards']}
+        code={'<TopicSection id title description href items />'}
+      >
+        <TopicSection {...topics[0]} headingLevel={3} href="#topic-section" id="topic-section-example" />
+      </ComponentDoc>
+
+      <ComponentDoc
+        id="table-of-contents"
+        eyebrow="Navigation"
+        title="Table of Contents"
+        purpose="In this post: links to each section of a long article, above the body."
+        whenToUse="Articles with four or more H2 sections. Each link goes to an H2's id. It lists H2s only; keep the labels the same as the headings."
+        anatomy={['Navigation landmark, labelled by its heading', 'Heading: In this post', 'Numbered list of section links, at least 44px tall', 'Section headings with matching ids']}
+        code={'<TableOfContents items={[{ id, label }]} />'}
+      >
+        <div className="max-w-[45rem]"><TableOfContents items={clinicalsArticle.toc.slice(0, 4)} title="In this post (example)" /></div>
+      </ComponentDoc>
+
+      <ComponentDoc
+        id="article-meta"
+        eyebrow="Content"
+        title="Article Meta"
+        purpose="Length and Published under a resource's title, as a definition list."
+        whenToUse="Resource detail pages. Read time first, then the date written out. Add Updated when a resource is revised."
+        anatomy={['Label (secondary text)', 'Value']}
+        code={'<ArticleMeta items={[{ label, value }]} />'}
+      >
+        <ArticleMeta items={[{ label: 'Length', value: '3 min read' }, { label: 'Published', value: 'November 15, 2023' }]} />
+      </ComponentDoc>
+
+      <ComponentDoc
+        id="cta-band"
+        eyebrow="Promotion"
+        title="CTA Band"
+        purpose="A full-width band with an eyebrow, a heading, a line of copy and one action: a newsletter, a partner program or membership."
+        whenToUse="Between sections of a hub or topic page, at most one of each variant on a page. Dark for partner programs and membership, soft for the newsletter. Not dismissible; for a thin announcement strip use Promo Banner. The action's label says where it goes."
+        anatomy={['Eyebrow (on soft, navy: the blue eyebrow is 4.23:1 there)', 'Heading', 'One or two lines of copy', 'One action']}
+        code={'<CtaBand variant="dark | soft" eyebrow title action={{ label, href }} />'}
+      >
+        <div className="space-y-4 overflow-hidden rounded-card">
+          <CtaBand action={{ label: newsletterPromo.action, href: '#cta-band' }} eyebrow="Newsletter" headingLevel={3} title={newsletterPromo.title} variant="soft">{newsletterPromo.body}</CtaBand>
+          <CtaBand action={{ label: hnhnPromo.action, href: '#cta-band' }} eyebrow={hnhnPromo.eyebrow} headingLevel={3} title={hnhnPromo.title}>{hnhnPromo.body}</CtaBand>
+        </div>
+      </ComponentDoc>
+    </div>
+  )
+}
